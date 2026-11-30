@@ -88,7 +88,7 @@ nav .wordmark{font-size:26px}
 .signs li:hover{color:var(--accent);padding-left:14px}
 
 /* about */
-.about{background:var(--stone)}
+.about{background:var(--stone);--cover:var(--stone)}
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7vw;align-items:center}
 .about .photo{overflow:hidden;border-radius:4px;aspect-ratio:4/5}
 .about .photo img{width:100%;height:118%;object-fit:cover;object-position:42% 30%;will-change:transform}
@@ -99,7 +99,7 @@ nav .wordmark{font-size:26px}
 .facts span{font-size:14px;color:var(--soft)}
 
 /* podcast */
-.pod{background:var(--ink);color:var(--paper);overflow:hidden}
+.pod{background:var(--ink);color:var(--paper);overflow:hidden;--cover:var(--ink)}
 .pod .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:6vw;align-items:center}
 .pod .label{color:#9c958d}
 .pod h2{font-size:clamp(46px,7vw,104px)}
@@ -107,7 +107,7 @@ nav .wordmark{font-size:26px}
 .pod p{color:#bdb6ae;max-width:520px;margin-top:28px}
 .pod .media{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px}
 .pod .media img{width:100%;height:118%;object-fit:cover;object-position:50% 30%;will-change:transform}
-.pod .media .stamp{position:absolute;left:20px;right:20px;bottom:20px;display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgba(21,20,19,.72);backdrop-filter:blur(10px);border-radius:14px}
+.pod .media .stamp{z-index:3;position:absolute;left:20px;right:20px;bottom:20px;display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgba(21,20,19,.72);backdrop-filter:blur(10px);border-radius:14px}
 .pod .play{width:48px;height:48px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
 .pod .stamp small{color:#bdb6ae;display:block}
 .eq{display:flex;align-items:center;gap:4px;height:22px;margin-left:auto}
@@ -149,8 +149,9 @@ footer .note{width:100%;padding-top:22px;border-top:1px solid #2e2c2a;font-size:
 .rv{opacity:0;transform:translateY(46px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
-.mask{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s cubic-bezier(.77,0,.18,1)}
-.mask.in{clip-path:inset(0 0 0 0)}
+.mask{position:relative}
+.mask::after{content:"";position:absolute;inset:0;z-index:2;background:var(--cover,var(--paper));transform-origin:50% 0;transition:transform 1.4s cubic-bezier(.77,0,.18,1)}
+.mask.in::after{transform:scaleY(0)}
 
 @keyframes up{to{transform:none}}
 @keyframes slide{to{transform:translateX(-50%)}}
@@ -175,7 +176,7 @@ footer .note{width:100%;padding-top:22px;border-top:1px solid #2e2c2a;font-size:
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   #intro{display:none}
-  .rv{opacity:1;transform:none}.mask,.hero .pic{clip-path:none}
+  .rv{opacity:1;transform:none}.mask::after{display:none}.hero .pic{clip-path:none}
   .hero h1 .ln span{transform:none}.hero .pic img{transform:none}
 }
 </style>
