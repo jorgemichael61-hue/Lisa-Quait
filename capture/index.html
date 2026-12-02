@@ -187,6 +187,8 @@ footer .note{width:100%;padding-top:22px;border-top:1px solid #2e2c2a;font-size:
 .hero .pic{clip-path:none!important}.hero .pic img{transform:none!important}
 .ticker div{animation:none!important}
 nav{position:absolute!important}
+html{scroll-padding-top:0!important;scroll-behavior:auto!important}
+.anc{position:absolute;left:0;width:1px;height:1px}
 </style>
 </head>
 <body>
@@ -361,5 +363,5 @@ play.addEventListener('click',()=>{
 });
 }
 </script>
-</body>
+<script>{const H=document.documentElement.scrollHeight;const st=document.createElement("div");st.style.cssText="position:absolute;top:0;left:0";for(let i=0;i<30;i++){const d=document.createElement("div");d.className="anc";d.id="s"+i;d.style.top=(i*800)+"px";st.appendChild(d)}document.body.appendChild(st);document.body.style.position="relative";document.title="H"+H}</script></body>
 </html>
